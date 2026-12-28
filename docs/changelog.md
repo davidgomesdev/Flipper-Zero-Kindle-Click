@@ -1,3 +1,7 @@
+## Unreleased
+
+- The Flipper's backlight drops to 1% while the app runs, and your brightness comes back on exit.
+
 ## v0.4
 
 - Buttons in the menu: assign any button (including a short press of OK) to page forward, page back, light, sleep, or off.

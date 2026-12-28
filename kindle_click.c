@@ -19,6 +19,7 @@
 #include <bt/bt_service/bt.h>
 #include <storage/storage.h>
 
+#include "backlight.h"
 #include "kc_profile.h"
 
 #define KEYS_PATH    APP_DATA_PATH(".bt_kindle.keys")
@@ -170,6 +171,9 @@ typedef struct {
     bool battery_sent; // notified on this connection
     uint32_t battery_sent_cccd; // link->cccd_at when we notified
     uint32_t battery_sent_at;
+
+    bool dimmed;
+    float saved_brightness;
 
     uint32_t adv_since;
     KcModel shown;
@@ -906,10 +910,12 @@ int32_t kindle_click_app(void* p) {
     kc_profile_set_battery(app->profile, app->battery);
     furi_hal_bt_start_advertising();
     app->adv_since = furi_get_tick();
+    app->dimmed = backlight_dim(app->notifications, &app->saved_brightness);
 
     view_dispatcher_switch_to_view(app->view_dispatcher, KcViewRemote);
     view_dispatcher_run(app->view_dispatcher);
 
+    if(app->dimmed) backlight_restore(app->notifications, app->saved_brightness);
     release_all(app);
     furi_delay_ms(100); // let the key-up notification go out
     bt_disconnect(app->bt);
