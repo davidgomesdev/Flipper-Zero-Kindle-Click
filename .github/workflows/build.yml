@@ -1,0 +1,49 @@
+name: Build and release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ufbt
+        run: pipx install ufbt
+      - name: Build
+        run: ufbt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kindle_click
+          path: dist/kindle_click.fap
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # semantic-release reads the tags and commits
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install ufbt
+        run: pipx install ufbt
+      - name: Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >
+          npx --yes
+          --package semantic-release@25
+          --package @semantic-release/exec@7
+          semantic-release

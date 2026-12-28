@@ -1,0 +1,21 @@
+{
+  "branches": ["main"],
+  "plugins": [
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
+    [
+      "@semantic-release/exec",
+      {
+        "prepareCmd": "sed -i 's/fap_version=\"[^\"]*\"/fap_version=\"${nextRelease.version}\"/' application.fam && ufbt"
+      }
+    ],
+    [
+      "@semantic-release/github",
+      {
+        "assets": ["dist/kindle_click.fap"],
+        "successComment": false,
+        "failComment": false
+      }
+    ]
+  ]
+}
