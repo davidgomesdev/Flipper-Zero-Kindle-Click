@@ -9,6 +9,8 @@ Turns the Flipper into a remote that a Kindle accepts as a Kindle Click: page fo
 
 Buttons in the menu lets you assign any key (including a short press of OK) to page forward, page back, light up, light down, sleep, or off.
 
+While the app runs, the Flipper's screen backlight is at 1%; your brightness comes back when you exit.
+
 Keep the app open while you read. While it runs, the Flipper's own Bluetooth (for the phone app) is off.
 
 ## Pairing
