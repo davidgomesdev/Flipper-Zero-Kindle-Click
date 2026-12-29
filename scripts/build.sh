@@ -22,6 +22,10 @@ esac
 # Each firmware has its own SDK, so keep them apart.
 export UFBT_HOME="${UFBT_ROOT:-${RUNNER_TEMP:-/tmp}}/ufbt-$1"
 ufbt update --index-url="$index"
-ufbt ${2:-}
+# Launching leaves no .fap in dist/, so there is nothing to copy.
+if [[ "${2:-}" == launch ]]; then
+    exec ufbt launch
+fi
+ufbt
 mkdir -p release
 cp dist/kindle_click.fap "$out"
