@@ -20,7 +20,7 @@ Keys
 
 Buttons in the menu lets you assign any of the keys (including a short press of OK) to page forward, page back, light up, light down, sleep, or off.
 
-While the app runs, the Flipper's screen backlight is at 1%; your brightness comes back when you exit.
+On the remote screen, the Flipper's backlight is at 1%; your brightness comes back in the menu and when you exit.
 
 Keep the app open while you read. While it runs, the Flipper's own Bluetooth (for the phone app) is off.
 

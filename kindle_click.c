@@ -794,8 +794,17 @@ static bool remote_input(InputEvent* event, void* context) {
     return true;
 }
 
+// Dim only on the remote screen: the menu and its screens use the user's level.
+static void remote_enter(void* context) {
+    KindleClick* app = context;
+    app->dimmed = backlight_dim(app->notifications, &app->saved_brightness);
+}
+
 static void remote_exit(void* context) {
-    release_all(context);
+    KindleClick* app = context;
+    release_all(app);
+    if(app->dimmed) backlight_restore(app->notifications, app->saved_brightness);
+    app->dimmed = false;
 }
 
 static uint32_t to_menu(void* context) {
@@ -859,6 +868,7 @@ int32_t kindle_click_app(void* p) {
     view_allocate_model(app->remote, ViewModelTypeLocking, sizeof(KcModel));
     view_set_draw_callback(app->remote, remote_draw);
     view_set_input_callback(app->remote, remote_input);
+    view_set_enter_callback(app->remote, remote_enter);
     view_set_exit_callback(app->remote, remote_exit);
     view_set_previous_callback(app->remote, to_menu);
     view_dispatcher_add_view(app->view_dispatcher, KcViewRemote, app->remote);
@@ -910,12 +920,10 @@ int32_t kindle_click_app(void* p) {
     kc_profile_set_battery(app->profile, app->battery);
     furi_hal_bt_start_advertising();
     app->adv_since = furi_get_tick();
-    app->dimmed = backlight_dim(app->notifications, &app->saved_brightness);
 
     view_dispatcher_switch_to_view(app->view_dispatcher, KcViewRemote);
     view_dispatcher_run(app->view_dispatcher);
 
-    if(app->dimmed) backlight_restore(app->notifications, app->saved_brightness);
     release_all(app);
     furi_delay_ms(100); // let the key-up notification go out
     bt_disconnect(app->bt);
