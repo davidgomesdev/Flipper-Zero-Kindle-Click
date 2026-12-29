@@ -1,3 +1,7 @@
+## Unreleased
+
+- Your own brightness comes back in the menu and its screens; the backlight dims only on the remote screen.
+
 ## v0.5
 
 - The Flipper's backlight drops to 1% while the app runs, and your brightness comes back on exit.

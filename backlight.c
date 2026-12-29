@@ -1,4 +1,4 @@
-// Dims the Flipper's backlight while the app runs.
+// Dims the Flipper's backlight.
 //
 // The firmware turns the backlight on at the saved brightness on every key
 // press, so a dim level only holds if that setting changes. Apps have no API for
