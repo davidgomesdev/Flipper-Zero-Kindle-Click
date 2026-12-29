@@ -1,4 +1,4 @@
-## Unreleased
+## v0.5
 
 - The Flipper's backlight drops to 1% while the app runs, and your brightness comes back on exit.
 
