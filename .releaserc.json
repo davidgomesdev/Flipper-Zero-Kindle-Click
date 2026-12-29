@@ -6,13 +6,13 @@
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "sed -i 's/fap_version=\"[^\"]*\"/fap_version=\"${nextRelease.version}\"/' application.fam && ufbt"
+        "prepareCmd": "sed -i 's/fap_version=\"[^\"]*\"/fap_version=\"${nextRelease.version}\"/' application.fam && scripts/build.sh official && scripts/build.sh momentum"
       }
     ],
     [
       "@semantic-release/github",
       {
-        "assets": ["dist/kindle_click.fap"],
+        "assets": ["release/kindle_click.fap", "release/kindle_click_momentum.fap"],
         "successComment": false,
         "failComment": false
       }

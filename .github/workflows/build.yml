@@ -11,16 +11,20 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        firmware: [official, momentum]
     steps:
       - uses: actions/checkout@v4
       - name: Install ufbt
         run: pipx install ufbt
       - name: Build
-        run: ufbt
+        run: scripts/build.sh ${{ matrix.firmware }}
       - uses: actions/upload-artifact@v4
         with:
-          name: kindle_click
-          path: dist/kindle_click.fap
+          name: kindle_click-${{ matrix.firmware }}
+          path: release/*.fap
           if-no-files-found: error
 
   release:
