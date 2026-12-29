@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Builds the app for one firmware into release/.
-# Usage: scripts/build.sh official|momentum
+# Usage: scripts/build.sh official|momentum [launch]
+# "launch" also installs and starts the app on a Flipper connected over USB.
 set -euo pipefail
 
 case "${1:-}" in
@@ -13,14 +14,14 @@ case "${1:-}" in
         out=release/kindle_click_momentum.fap
         ;;
     *)
-        echo "usage: $0 official|momentum" >&2
+        echo "usage: $0 official|momentum [launch]" >&2
         exit 2
         ;;
 esac
 
 # Each firmware has its own SDK, so keep them apart.
-export UFBT_HOME="${RUNNER_TEMP:-/tmp}/ufbt-$1"
+export UFBT_HOME="${UFBT_ROOT:-${RUNNER_TEMP:-/tmp}}/ufbt-$1"
 ufbt update --index-url="$index"
-ufbt
+ufbt ${2:-}
 mkdir -p release
 cp dist/kindle_click.fap "$out"
