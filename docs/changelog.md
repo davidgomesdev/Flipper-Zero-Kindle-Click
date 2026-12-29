@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Releases include a build for Momentum firmware.
 - Your own brightness comes back in the menu and its screens; the backlight dims only on the remote screen.
 
 ## v0.5
