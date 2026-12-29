@@ -35,6 +35,8 @@ Use one of these ways:
 
 * On [Momentum](https://momentum-fw.dev/) firmware, download `kindle_click_momentum.fap` from [this fork's releases](https://github.com/davidgomesdev/Flipper-Zero-Kindle-Click/releases) and copy it to `apps/Bluetooth` the same way. The other builds are for official firmware, and Momentum can refuse them as too new.
 
+* With the Flipper on USB, `make official` or `make momentum` builds with that firmware's SDK and installs the app.
+
 * To build it yourself, install [ufbt](https://github.com/flipperdevices/flipperzero-ufbt) (`pipx install ufbt`), connect the Flipper over USB and run `ufbt launch` in this folder. ufbt builds against the latest official firmware release by default.
 
 The app is then in Apps › Bluetooth.
