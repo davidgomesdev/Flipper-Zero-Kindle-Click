@@ -9,7 +9,7 @@
 
 #include <furi_hal.h>
 
-#define DIM_BRIGHTNESS   0.01f
+#define DIM_BRIGHTNESS   0.02f
 #define SETTINGS_VERSION 0x02
 
 typedef struct {
